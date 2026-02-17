@@ -18,15 +18,6 @@ class _HomePageState extends State<HomePage> {
         centerTitle: true,
         elevation: 0,
       ),
-      body: ListView(
-        children: [
-          TodoTile(
-            taskName: 'tits this app',
-            taskCompleted: false, 
-            onChanged: (p0) {},
-          ),
-        ],
-      ),
     );
   }
 }
