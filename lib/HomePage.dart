@@ -14,11 +14,9 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
 
-  // Tasks list
   List<Map<String, String>> tasks = [
   ];
 
-  // Events list
   List<Event> events = [
     Event(
       title: "basta shoot ah",
@@ -29,7 +27,6 @@ class _HomePageState extends State<HomePage> {
     ),
   ];
 
-  // ----- TASK FUNCTIONS -----
   void addTask(String title, String deadline, String priority) {
     setState(() {
       tasks.add({"title": title, "deadline": deadline, "priority": priority});
@@ -48,7 +45,6 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-  // ----- EVENT FUNCTIONS -----
   void addEvent(Event event) {
     setState(() {
       events.add(event);

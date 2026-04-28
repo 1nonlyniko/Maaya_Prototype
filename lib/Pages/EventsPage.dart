@@ -20,11 +20,11 @@ class EventsPage extends StatefulWidget {
 
 class _EventsPageState extends State<EventsPage> {
   void _showAddEventDialog() {
-    final _titleController = TextEditingController();
-    final _dateController = TextEditingController();
-    final _occasionController = TextEditingController();
-    final _notesController = TextEditingController();
-    final _employeesController = TextEditingController();
+    final titleController = TextEditingController();
+    final dateController = TextEditingController();
+    final occasionController = TextEditingController();
+    final notesController = TextEditingController();
+    final employeesController = TextEditingController();
 
     showDialog(
       context: context,
@@ -33,11 +33,11 @@ class _EventsPageState extends State<EventsPage> {
         content: SingleChildScrollView(
           child: Column(
             children: [
-              TextField(controller: _titleController, decoration: const InputDecoration(labelText: "Title")),
-              TextField(controller: _dateController, decoration: const InputDecoration(labelText: "Date YYYY-MM-DD")),
-              TextField(controller: _occasionController, decoration: const InputDecoration(labelText: "Occasion")),
-              TextField(controller: _notesController, decoration: const InputDecoration(labelText: "Notes")),
-              TextField(controller: _employeesController, decoration: const InputDecoration(labelText: "Employees (comma separated)")),
+              TextField(controller: titleController, decoration: const InputDecoration(labelText: "Title")),
+              TextField(controller: dateController, decoration: const InputDecoration(labelText: "Date YYYY-MM-DD")),
+              TextField(controller: occasionController, decoration: const InputDecoration(labelText: "Occasion")),
+              TextField(controller: notesController, decoration: const InputDecoration(labelText: "Notes")),
+              TextField(controller: employeesController, decoration: const InputDecoration(labelText: "Employees (comma separated)")),
             ],
           ),
         ),
@@ -46,11 +46,11 @@ class _EventsPageState extends State<EventsPage> {
           ElevatedButton(
             onPressed: () {
               final newEvent = Event(
-                title: _titleController.text,
-                date: _dateController.text,
-                occasion: _occasionController.text,
-                notes: _notesController.text,
-                employees: _employeesController.text.split(",").map((e) => e.trim()).toList(),
+                title: titleController.text,
+                date: dateController.text,
+                occasion: occasionController.text,
+                notes: notesController.text,
+                employees: employeesController.text.split(",").map((e) => e.trim()).toList(),
               );
               widget.addEvent(newEvent);
               Navigator.pop(context);
@@ -63,11 +63,11 @@ class _EventsPageState extends State<EventsPage> {
   }
 
   void _showEditEventDialog(int index, Event e) {
-    final _titleController = TextEditingController(text: e.title);
-    final _dateController = TextEditingController(text: e.date);
-    final _occasionController = TextEditingController(text: e.occasion);
-    final _notesController = TextEditingController(text: e.notes);
-    final _employeesController = TextEditingController(text: e.employees.join(', '));
+    final titleController = TextEditingController(text: e.title);
+    final dateController = TextEditingController(text: e.date);
+    final occasionController = TextEditingController(text: e.occasion);
+    final notesController = TextEditingController(text: e.notes);
+    final employeesController = TextEditingController(text: e.employees.join(', '));
 
     showDialog(
       context: context,
@@ -76,11 +76,11 @@ class _EventsPageState extends State<EventsPage> {
         content: SingleChildScrollView(
           child: Column(
             children: [
-              TextField(controller: _titleController, decoration: const InputDecoration(labelText: "Title")),
-              TextField(controller: _dateController, decoration: const InputDecoration(labelText: "Date YYYY-MM-DD")),
-              TextField(controller: _occasionController, decoration: const InputDecoration(labelText: "Occasion")),
-              TextField(controller: _notesController, decoration: const InputDecoration(labelText: "Notes")),
-              TextField(controller: _employeesController, decoration: const InputDecoration(labelText: "Employees (comma separated)")),
+              TextField(controller: titleController, decoration: const InputDecoration(labelText: "Title")),
+              TextField(controller: dateController, decoration: const InputDecoration(labelText: "Date YYYY-MM-DD")),
+              TextField(controller: occasionController, decoration: const InputDecoration(labelText: "Occasion")),
+              TextField(controller: notesController, decoration: const InputDecoration(labelText: "Notes")),
+              TextField(controller: employeesController, decoration: const InputDecoration(labelText: "Employees (comma separated)")),
             ],
           ),
         ),
@@ -89,11 +89,11 @@ class _EventsPageState extends State<EventsPage> {
           ElevatedButton(
             onPressed: () {
               final updatedEvent = Event(
-                title: _titleController.text,
-                date: _dateController.text,
-                occasion: _occasionController.text,
-                notes: _notesController.text,
-                employees: _employeesController.text.split(",").map((e) => e.trim()).toList(),
+                title: titleController.text,
+                date: dateController.text,
+                occasion: occasionController.text,
+                notes: notesController.text,
+                employees: employeesController.text.split(",").map((e) => e.trim()).toList(),
               );
               widget.editEvent(index, updatedEvent);
               Navigator.pop(context);

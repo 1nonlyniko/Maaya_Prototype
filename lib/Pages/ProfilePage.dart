@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 class ProfilePage extends StatelessWidget {
   final List<Map<String, String>> tasks;
-  final List events; // can be Event objects
+  final List events; 
   final Function(String, String, String) addTask;
   final Function(int, String, String, String) editTask;
   final Function(int) deleteTask;
 
-  ProfilePage({
+  const ProfilePage({super.key, 
     required this.tasks,
     required this.events,
     required this.addTask,
@@ -73,8 +73,8 @@ class ProfilePage extends StatelessWidget {
   }
 
   void _showAddTaskDialog(BuildContext context) {
-    final _titleController = TextEditingController();
-    final _deadlineController = TextEditingController();
+    final titleController = TextEditingController();
+    final deadlineController = TextEditingController();
     String priority = "High";
 
     showDialog(
@@ -84,14 +84,14 @@ class ProfilePage extends StatelessWidget {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: _titleController, decoration: const InputDecoration(labelText: "Title")),
-            TextField(controller: _deadlineController, decoration: const InputDecoration(labelText: "Deadline YYYY-MM-DD")),
+            TextField(controller: titleController, decoration: const InputDecoration(labelText: "Title")),
+            TextField(controller: deadlineController, decoration: const InputDecoration(labelText: "Deadline YYYY-MM-DD")),
             DropdownButton<String>(
               value: priority,
               items: const [
-                DropdownMenuItem(child: Text("High"), value: "High"),
-                DropdownMenuItem(child: Text("Medium"), value: "Medium"),
-                DropdownMenuItem(child: Text("Low"), value: "Low"),
+                DropdownMenuItem(value: "High", child: Text("High")),
+                DropdownMenuItem(value: "Medium", child: Text("Medium")),
+                DropdownMenuItem(value: "Low", child: Text("Low")),
               ],
               onChanged: (value) {
                 priority = value!;
@@ -103,7 +103,7 @@ class ProfilePage extends StatelessWidget {
           TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),
           ElevatedButton(
               onPressed: () {
-                addTask(_titleController.text, _deadlineController.text, priority);
+                addTask(titleController.text, deadlineController.text, priority);
                 Navigator.pop(context);
               },
               child: const Text("Add")),
@@ -113,8 +113,8 @@ class ProfilePage extends StatelessWidget {
   }
 
   void _showEditTaskDialog(BuildContext context, int index, Map<String, String> task) {
-    final _titleController = TextEditingController(text: task["title"]);
-    final _deadlineController = TextEditingController(text: task["deadline"]);
+    final titleController = TextEditingController(text: task["title"]);
+    final deadlineController = TextEditingController(text: task["deadline"]);
     String priority = task["priority"]!;
 
     showDialog(
@@ -124,14 +124,14 @@ class ProfilePage extends StatelessWidget {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: _titleController, decoration: const InputDecoration(labelText: "Title")),
-            TextField(controller: _deadlineController, decoration: const InputDecoration(labelText: "Deadline YYYY-MM-DD")),
+            TextField(controller: titleController, decoration: const InputDecoration(labelText: "Title")),
+            TextField(controller: deadlineController, decoration: const InputDecoration(labelText: "Deadline YYYY-MM-DD")),
             DropdownButton<String>(
               value: priority,
               items: const [
-                DropdownMenuItem(child: Text("High"), value: "High"),
-                DropdownMenuItem(child: Text("Medium"), value: "Medium"),
-                DropdownMenuItem(child: Text("Low"), value: "Low"),
+                DropdownMenuItem(value: "High", child: Text("High")),
+                DropdownMenuItem(value: "Medium", child: Text("Medium")),
+                DropdownMenuItem(value: "Low", child: Text("Low")),
               ],
               onChanged: (value) {
                 priority = value!;
@@ -143,7 +143,7 @@ class ProfilePage extends StatelessWidget {
           TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),
           ElevatedButton(
               onPressed: () {
-                editTask(index, _titleController.text, _deadlineController.text, priority);
+                editTask(index, titleController.text, deadlineController.text, priority);
                 Navigator.pop(context);
               },
               child: const Text("Save")),

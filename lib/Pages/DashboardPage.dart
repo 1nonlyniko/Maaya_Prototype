@@ -92,7 +92,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     ),
                   ),
                 );
-              }).toList(),
+              }),
           ],
         ),
       ),
@@ -105,11 +105,11 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   void _showAddEventDialog() {
-    final _titleController = TextEditingController();
-    final _dateController = TextEditingController();
-    final _occasionController = TextEditingController();
-    final _notesController = TextEditingController();
-    final _employeesController = TextEditingController();
+    final titleController = TextEditingController();
+    final dateController = TextEditingController();
+    final occasionController = TextEditingController();
+    final notesController = TextEditingController();
+    final employeesController = TextEditingController();
 
     showDialog(
       context: context,
@@ -119,19 +119,19 @@ class _DashboardPageState extends State<DashboardPage> {
           child: Column(
             children: [
               TextField(
-                  controller: _titleController,
+                  controller: titleController,
                   decoration: const InputDecoration(labelText: "Title")),
               TextField(
-                  controller: _dateController,
+                  controller: dateController,
                   decoration: const InputDecoration(labelText: "Date YYYY-MM-DD")),
               TextField(
-                  controller: _occasionController,
+                  controller: occasionController,
                   decoration: const InputDecoration(labelText: "Occasion")),
               TextField(
-                  controller: _notesController,
+                  controller: notesController,
                   decoration: const InputDecoration(labelText: "Notes")),
               TextField(
-                  controller: _employeesController,
+                  controller: employeesController,
                   decoration: const InputDecoration(
                       labelText: "Employees (comma separated)")),
             ],
@@ -145,11 +145,11 @@ class _DashboardPageState extends State<DashboardPage> {
             onPressed: () {
               setState(() {
                 widget.events.add(Event(
-                  title: _titleController.text,
-                  date: _dateController.text,
-                  occasion: _occasionController.text,
-                  notes: _notesController.text,
-                  employees: _employeesController.text
+                  title: titleController.text,
+                  date: dateController.text,
+                  occasion: occasionController.text,
+                  notes: notesController.text,
+                  employees: employeesController.text
                       .split(",")
                       .map((e) => e.trim())
                       .toList(),
@@ -165,11 +165,11 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   void _showEditEventDialog(int index, Event event) {
-    final _titleController = TextEditingController(text: event.title);
-    final _dateController = TextEditingController(text: event.date);
-    final _occasionController = TextEditingController(text: event.occasion);
-    final _notesController = TextEditingController(text: event.notes);
-    final _employeesController =
+    final titleController = TextEditingController(text: event.title);
+    final dateController = TextEditingController(text: event.date);
+    final occasionController = TextEditingController(text: event.occasion);
+    final notesController = TextEditingController(text: event.notes);
+    final employeesController =
         TextEditingController(text: event.employees.join(', '));
 
     showDialog(
@@ -180,19 +180,19 @@ class _DashboardPageState extends State<DashboardPage> {
           child: Column(
             children: [
               TextField(
-                  controller: _titleController,
+                  controller: titleController,
                   decoration: const InputDecoration(labelText: "Title")),
               TextField(
-                  controller: _dateController,
+                  controller: dateController,
                   decoration: const InputDecoration(labelText: "Date YYYY-MM-DD")),
               TextField(
-                  controller: _occasionController,
+                  controller: occasionController,
                   decoration: const InputDecoration(labelText: "Occasion")),
               TextField(
-                  controller: _notesController,
+                  controller: notesController,
                   decoration: const InputDecoration(labelText: "Notes")),
               TextField(
-                  controller: _employeesController,
+                  controller: employeesController,
                   decoration: const InputDecoration(
                       labelText: "Employees (comma separated)")),
             ],
@@ -206,11 +206,11 @@ class _DashboardPageState extends State<DashboardPage> {
             onPressed: () {
               setState(() {
                 widget.events[index] = Event(
-                  title: _titleController.text,
-                  date: _dateController.text,
-                  occasion: _occasionController.text,
-                  notes: _notesController.text,
-                  employees: _employeesController.text
+                  title: titleController.text,
+                  date: dateController.text,
+                  occasion: occasionController.text,
+                  notes: notesController.text,
+                  employees: employeesController.text
                       .split(",")
                       .map((e) => e.trim())
                       .toList(),

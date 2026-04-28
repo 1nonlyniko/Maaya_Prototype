@@ -1,4 +1,4 @@
-// models/Event.dart
+
 class Event {
   String title;
   String date;
